@@ -68,7 +68,6 @@ export default class StoryAdminConfig extends LightningElement {
   errorMessage = "";
   configOptions = [];
   selectedConfigName = "";
-  selectedConfigDeveloperName = "";
   isBusy = false;
 
   connectedCallback() {
@@ -147,17 +146,26 @@ export default class StoryAdminConfig extends LightningElement {
   }
 
   get disableConfigInputs() {
-    return this.isBusy || !this.hasConfigLoaded;
+    const hasDraft = this._configDeveloperName && this._configLabel;
+    return this.isBusy || (!this.hasConfigLoaded && !hasDraft);
   }
 
   get disableCreateNewConfig() {
-    return (
-      this.isBusy ||
-      (!this.selectedConfigName && !this._configDeveloperName) ||
-      (this._configDeveloperName &&
-        this.selectedConfigName &&
-        this._configDeveloperName === this.selectedConfigName)
-    );
+    const developerName = this._configDeveloperName || "";
+    const normalizedName = developerName.toLowerCase();
+    const hasExisting =
+      Boolean(developerName) &&
+      this.configOptions.some(
+        (option) => (option.value || "").toLowerCase() === normalizedName
+      );
+    if (!this.hasConfigLoaded) {
+      return this.disableConfigInputs || hasExisting;
+    }
+    return this.isBusy || hasExisting;
+  }
+
+  get disableSaveConfig() {
+    return this.isBusy || !this.hasConfigLoaded;
   }
 
   handleCreateConfig() {
@@ -279,7 +287,6 @@ export default class StoryAdminConfig extends LightningElement {
       if (result && result.success) {
         this.hasSaved = true;
         this.statusMessage = result.message || "Config saved.";
-        this.selectedConfigDeveloperName = result.developerName;
         this.selectedConfigName = result.developerName;
         this._configDeveloperName = result.developerName;
         await this.refreshConfigList();
@@ -321,7 +328,6 @@ export default class StoryAdminConfig extends LightningElement {
       if (record && record.configJson) {
         const parsed = JSON.parse(record.configJson);
         this._configLabel = record.label;
-        this.selectedConfigDeveloperName = record.developerName;
         this.updateConfig(parsed);
       }
     } catch (error) {
@@ -332,7 +338,7 @@ export default class StoryAdminConfig extends LightningElement {
   }
 
   clearSelection() {
-    this.selectedConfigDeveloperName = "";
+    this.isBusy = false;
     this.selectedConfigName = "";
     this._configDeveloperName = "";
     this._configLabel = "";
