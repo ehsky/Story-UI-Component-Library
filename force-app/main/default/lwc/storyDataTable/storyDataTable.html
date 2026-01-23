@@ -1,0 +1,75 @@
+<template>
+  <div class="story-data-table">
+    <template if:true={isAdmin}>
+      <c-story-admin-config
+        component-type="dataTable"
+        config-data={configData}
+        config-developer-name={configDeveloperName}
+        onconfigchange={handleConfigChange}
+      >
+      </c-story-admin-config>
+    </template>
+
+    <template if:true={hasError}>
+      <div class="slds-notify slds-notify_alert slds-alert_error" role="alert">
+        <span class="slds-assistive-text">Error</span>
+        <h2>{errorMessage}</h2>
+      </div>
+    </template>
+
+    <template if:true={hasWarnings}>
+      <template for:each={warnings} for:item="warning">
+        <div
+          key={warning}
+          class="slds-notify slds-notify_alert slds-alert_warning"
+          role="alert"
+        >
+          <span class="slds-assistive-text">Warning</span>
+          <h2>{warning}</h2>
+        </div>
+      </template>
+    </template>
+
+    <template if:true={hasData}>
+      <div class="slds-scrollable_x">
+        <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+          <thead>
+            <tr class="slds-line-height_reset">
+              <template for:each={columns} for:item="column">
+                <th key={column.field} scope="col">
+                  <div class="slds-truncate" title={column.label}>
+                    {column.label}
+                  </div>
+                </th>
+              </template>
+            </tr>
+          </thead>
+          <tbody>
+            <template for:each={tableRows} for:item="row">
+              <tr key={row.id}>
+                <template for:each={row.cells} for:item="cell">
+                  <td key={cell.id}>
+                    <div class="slds-truncate" title={cell.value}>
+                      {cell.value}
+                    </div>
+                  </td>
+                </template>
+              </tr>
+            </template>
+          </tbody>
+        </table>
+      </div>
+    </template>
+
+    <template if:true={showDebug}>
+      <div class="debug-panel slds-m-top_medium">
+        <div class="slds-text-title_caps">Debug Summary</div>
+        <div class="slds-m-top_x-small">
+          Data source: {debugSummary.dataSource}
+        </div>
+        <div>Columns: {debugSummary.columns}</div>
+        <div>Rows: {debugSummary.rows}</div>
+      </div>
+    </template>
+  </div>
+</template>

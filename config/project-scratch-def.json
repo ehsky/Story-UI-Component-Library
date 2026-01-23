@@ -1,6 +1,10 @@
 {
   "orgName": "admin company",
   "edition": "Developer",
+  "language": "en_US",
+  "country": "US",
+  "hasSampleData": true,
+  "release": "Preview",
   "features": ["EnableSetPasswordInApi"],
   "settings": {
     "lightningExperienceSettings": {

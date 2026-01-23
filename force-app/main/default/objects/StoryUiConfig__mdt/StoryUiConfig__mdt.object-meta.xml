@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description
+  >Stores the component configuration of &quot;Story UI Component Library&quot;.</description>
+    <label>Story UI Config</label>
+    <pluralLabel>Story UI Configs</pluralLabel>
+    <visibility>Public</visibility>
+</CustomObject>

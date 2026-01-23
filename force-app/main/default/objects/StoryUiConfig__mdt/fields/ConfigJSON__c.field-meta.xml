@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ConfigJSON__c</fullName>
+    <description
+  >Raw JSON configuration for the owning component type</description>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <inlineHelpText
+  >Raw JSON configuration for the owning component type.</inlineHelpText>
+    <label>Config JSON</label>
+    <length>6000</length>
+    <type>LongTextArea</type>
+    <visibleLines>3</visibleLines>
+</CustomField>

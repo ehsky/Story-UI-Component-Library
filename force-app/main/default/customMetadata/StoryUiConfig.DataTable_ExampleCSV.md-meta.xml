@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomMetadata
+  xmlns="http://soap.sforce.com/2006/04/metadata"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+>
+    <label>Data Table - Example CSV</label>
+    <protected>false</protected>
+    <values>
+        <field>ComponentType__c</field>
+        <value xsi:type="xsd:string">DataTable</value>
+    </values>
+    <values>
+        <field>ConfigJSON__c</field>
+        <value
+      xsi:type="xsd:string"
+    >{&quot;source&quot;:{&quot;type&quot;:&quot;csv&quot;,&quot;csv&quot;:{&quot;data&quot;:&quot;Name 🏢,Stage 🪜,Amount 💰\nAcme,Prospecting,12000\nGlobex,Qualification,5400\nInitech,Proposal,23000\n&quot;,&quot;hasHeader&quot;:true,&quot;delimiter&quot;:&quot;,&quot;}}}</value>
+    </values>
+</CustomMetadata>
