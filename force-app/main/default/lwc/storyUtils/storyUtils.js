@@ -5,10 +5,8 @@
  * used across multiple Story components (StoryDataTable, StoryTreeGrid, etc.)
  */
 
-// Re-export all functions from csvParser
 export { parseCsv } from "./csvParser";
-
-// Re-export all functions from tableModel
+export { normalizeError } from "./errorUtils";
 export {
   normalizeColumns,
   normalizeHeaders,

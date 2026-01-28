@@ -4,6 +4,7 @@ import treeGridConfig from "./treeGridConfig.html";
 import getConfigs from "@salesforce/apex/StoryUiConfigService.getConfigs";
 import getConfig from "@salesforce/apex/StoryUiConfigService.getConfig";
 import saveConfig from "@salesforce/apex/StoryUiConfigService.saveConfig";
+import { normalizeError } from "c/storyUtils";
 
 const TEMPLATE_BY_COMPONENT = {
   dataTable: dataTableConfig,
@@ -17,16 +18,6 @@ const COMPONENT_TYPE_MAP = {
 
 function cloneConfig(value) {
   return JSON.parse(JSON.stringify(value || {}));
-}
-
-function normalizeError(error) {
-  if (Array.isArray(error?.body)) {
-    return error.body.map((item) => item.message).join(", ");
-  }
-  if (error?.body?.message) {
-    return error.body.message;
-  }
-  return error?.message || "Unknown error";
 }
 
 export default class StoryAdminConfig extends LightningElement {

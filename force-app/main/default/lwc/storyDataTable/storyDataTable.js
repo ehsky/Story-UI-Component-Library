@@ -1,6 +1,6 @@
 import { LightningElement, api } from "lwc";
 import { resolveData } from "./dataAdapters";
-import { mapRowsToColumns } from "c/storyUtils";
+import { mapRowsToColumns, normalizeError } from "c/storyUtils";
 import getConfig from "@salesforce/apex/StoryUiConfigService.getConfig";
 
 export default class StoryDataTable extends LightningElement {
@@ -201,17 +201,7 @@ export default class StoryDataTable extends LightningElement {
       if (requestId !== this._configRequestId) {
         return;
       }
-      this.errorMessage = this.normalizeError(error);
+      this.errorMessage = normalizeError(error);
     }
-  }
-
-  normalizeError(error) {
-    if (Array.isArray(error?.body)) {
-      return error.body.map((item) => item.message).join(", ");
-    }
-    if (error?.body?.message) {
-      return error.body.message;
-    }
-    return error?.message || "Unknown error";
   }
 }
