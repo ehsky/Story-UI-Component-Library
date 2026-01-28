@@ -1,0 +1,97 @@
+<template>
+  <lightning-layout vertical-align="start" class="story-tree-grid">
+    <lightning-layout-item flexibility="auto" padding="around-small">
+      <template lwc:if={isAdmin}>
+        <c-story-admin-config
+          component-type="treeGrid"
+          config-data={configData}
+          config-developer-name={configDeveloperName}
+          onconfigchange={handleConfigChange}
+        >
+        </c-story-admin-config>
+      </template>
+
+      <template lwc:if={hasError}>
+        <div
+          class="slds-notify slds-notify_alert slds-alert_error"
+          role="alert"
+        >
+          <span class="slds-assistive-text">Error</span>
+          <h2>{errorMessage}</h2>
+        </div>
+      </template>
+
+      <template lwc:if={hasWarnings}>
+        <template for:each={warnings} for:item="warning">
+          <div
+            key={warning}
+            class="slds-notify slds-notify_alert slds-alert_warning"
+            role="alert"
+          >
+            <span class="slds-assistive-text">Warning</span>
+            <h2>{warning}</h2>
+          </div>
+        </template>
+      </template>
+
+      <template lwc:if={hasData}>
+        <template lwc:if={showExpandCollapseControls}>
+          <lightning-layout horizontal-align="end" class="slds-m-bottom_small">
+            <lightning-layout-item
+              padding="horizontal-small"
+              class="slds-text-align_right"
+            >
+              <lightning-button-group>
+                <lightning-button
+                  label="Expand All"
+                  onclick={handleExpandAll}
+                ></lightning-button>
+                <lightning-button
+                  label="Collapse All"
+                  onclick={handleCollapseAll}
+                ></lightning-button>
+              </lightning-button-group>
+            </lightning-layout-item>
+          </lightning-layout>
+        </template>
+
+        <lightning-tree-grid
+          columns={gridColumns}
+          data={gridData}
+          key-field="id"
+          hide-checkbox-column
+          expanded-rows={expandedRows}
+          onrowselection={handleRowSelection}
+        >
+        </lightning-tree-grid>
+      </template>
+
+      <template lwc:if={showDebug}>
+        <lightning-layout
+          vertical-align="start"
+          class="debug-panel slds-m-top_medium"
+        >
+          <lightning-layout-item flexibility="auto" padding="around-small">
+            <div class="slds-text-title_caps slds-m-bottom_x-small">
+              Debug Summary
+            </div>
+            <lightning-layout vertical-align="start" multiple-rows="true">
+              <lightning-layout-item size="12" padding="vertical-xx-small">
+                Data source: {debugSummary.dataSource}
+              </lightning-layout-item>
+              <lightning-layout-item size="12" padding="vertical-xx-small">
+                Total nodes: {debugSummary.totalNodes}
+              </lightning-layout-item>
+              <lightning-layout-item size="12" padding="vertical-xx-small">
+                Displayed nodes: {debugSummary.displayedNodes}
+              </lightning-layout-item>
+              <lightning-layout-item size="12" padding="vertical-xx-small">
+                Columns: {debugSummary.columns}
+              </lightning-layout-item>
+            </lightning-layout>
+          </lightning-layout-item>
+        </lightning-layout>
+      </template>
+    </lightning-layout-item>
+  </lightning-layout>
+</template>

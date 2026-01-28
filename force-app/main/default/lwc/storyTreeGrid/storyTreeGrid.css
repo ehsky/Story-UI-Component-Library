@@ -1,0 +1,11 @@
+.story-tree-grid {
+  display: block;
+}
+
+.debug-panel {
+  padding: 1rem;
+  background-color: var(--slds-g-color-neutral-base-95, #f3f3f3);
+  border: 1px solid var(--slds-g-color-border-base-1, #c9c9c9);
+  border-radius: 0.25rem;
+  font-size: 0.875rem;
+}

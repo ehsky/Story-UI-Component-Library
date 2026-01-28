@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomMetadata
+  xmlns="http://soap.sforce.com/2006/04/metadata"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+>
+    <label>TreeGrid_Example</label>
+    <protected>false</protected>
+    <values>
+        <field>ComponentType__c</field>
+        <value xsi:type="xsd:string">TreeGrid</value>
+    </values>
+    <values>
+        <field>ConfigJSON__c</field>
+        <value
+      xsi:type="xsd:string"
+    >{&quot;source&quot;:{&quot;type&quot;:&quot;csv&quot;,&quot;csv&quot;:{&quot;data&quot;:&quot;id,parentId,label,type,status\nG1,,Group A,Group,Active\nG1-1,G1,Subgroup A1,Subgroup,Active\nC-100,G1-1,Charger 100,Charger,Online\nC-101,G1-1,Charger 101,Charger,Offline\nG2,,Group B,Group,Active\nC-200,G2,Charger 200,Charger,Online&quot;,&quot;hasHeader&quot;:true,&quot;delimiter&quot;:&quot;,&quot;}},&quot;options&quot;:{&quot;rowLimit&quot;:2000,&quot;maxDepth&quot;:8,&quot;showExpandCollapse&quot;:true}}</value>
+    </values>
+</CustomMetadata>

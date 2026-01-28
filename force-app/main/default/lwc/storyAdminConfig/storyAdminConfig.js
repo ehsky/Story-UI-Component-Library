@@ -1,15 +1,18 @@
 import { LightningElement, api } from "lwc";
 import dataTableConfig from "./dataTableConfig.html";
+import treeGridConfig from "./treeGridConfig.html";
 import getConfigs from "@salesforce/apex/StoryUiConfigService.getConfigs";
 import getConfig from "@salesforce/apex/StoryUiConfigService.getConfig";
 import saveConfig from "@salesforce/apex/StoryUiConfigService.saveConfig";
 
 const TEMPLATE_BY_COMPONENT = {
-  dataTable: dataTableConfig
+  dataTable: dataTableConfig,
+  treeGrid: treeGridConfig
 };
 
 const COMPONENT_TYPE_MAP = {
-  dataTable: "DataTable"
+  dataTable: "DataTable",
+  treeGrid: "TreeGrid"
 };
 
 function cloneConfig(value) {
@@ -83,7 +86,7 @@ export default class StoryAdminConfig extends LightningElement {
   }
 
   render() {
-    return TEMPLATE_BY_COMPONENT[this.componentType] || dataTableConfig;
+    return TEMPLATE_BY_COMPONENT[this.componentType];
   }
 
   get normalizedComponentType() {
@@ -129,6 +132,14 @@ export default class StoryAdminConfig extends LightningElement {
     );
   }
 
+  get showExpandCollapseValue() {
+    const value =
+      this.config &&
+      this.config.options &&
+      this.config.options.showExpandCollapse;
+    return value !== false;
+  }
+
   get showSavedMessage() {
     return this.hasSaved;
   }
@@ -146,22 +157,15 @@ export default class StoryAdminConfig extends LightningElement {
   }
 
   get disableConfigInputs() {
-    const hasDraft = this._configDeveloperName && this._configLabel;
-    return this.isBusy || (!this.hasConfigLoaded && !hasDraft);
+    // Inputs should be enabled once a config is loaded (after clicking Create new config)
+    // or when component is not busy
+    return this.isBusy || !this.hasConfigLoaded;
   }
 
   get disableCreateNewConfig() {
-    const developerName = this._configDeveloperName || "";
-    const normalizedName = developerName.toLowerCase();
-    const hasExisting =
-      Boolean(developerName) &&
-      this.configOptions.some(
-        (option) => (option.value || "").toLowerCase() === normalizedName
-      );
-    if (!this.hasConfigLoaded) {
-      return this.disableConfigInputs || hasExisting;
-    }
-    return this.isBusy || hasExisting;
+    // Button should only be disabled if component is busy
+    // Users should always be able to create a new config
+    return this.isBusy;
   }
 
   get disableSaveConfig() {
@@ -178,7 +182,14 @@ export default class StoryAdminConfig extends LightningElement {
           hasHeader: true,
           delimiter: ","
         }
-      }
+      },
+      ...(this.normalizedComponentType === "TreeGrid"
+        ? {
+            options: {
+              showExpandCollapse: true
+            }
+          }
+        : {})
     });
   }
 
@@ -234,6 +245,17 @@ export default class StoryAdminConfig extends LightningElement {
             {}),
           delimiter
         }
+      }
+    });
+  }
+
+  handleShowExpandCollapseChange(event) {
+    const showExpandCollapse = event.target.checked;
+    this.updateConfig({
+      ...(this.config || {}),
+      options: {
+        ...((this.config && this.config.options) || {}),
+        showExpandCollapse
       }
     });
   }

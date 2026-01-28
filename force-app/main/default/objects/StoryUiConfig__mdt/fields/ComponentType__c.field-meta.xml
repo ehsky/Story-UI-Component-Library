@@ -17,6 +17,11 @@
                 <default>true</default>
                 <label>DataTable</label>
             </value>
+            <value>
+                <fullName>TreeGrid</fullName>
+                <default>false</default>
+                <label>TreeGrid</label>
+            </value>
         </valueSetDefinition>
     </valueSet>
 </CustomField>
