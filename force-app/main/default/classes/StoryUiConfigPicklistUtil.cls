@@ -1,4 +1,14 @@
+/**
+ * @description Utility methods for building VisualEditor dynamic picklist rows and defaults
+ * for StoryUiConfig__mdt records. Queries run in USER MODE to respect org security.
+ * Enforces best practices: bulkification, FLS/sharing via USER_MODE, and ApexDocs.
+ */
 public with sharing class StoryUiConfigPicklistUtil {
+  /**
+   * @description Build picklist rows for a given component type.
+   * @param componentType The component type discriminator (e.g., 'DataTable', 'TreeGrid')
+   * @return VisualEditor.DynamicPickListRows Rows to be displayed in the dynamic picklist
+   */
   public static VisualEditor.DynamicPickListRows buildRows(
     String componentType
   ) {
@@ -10,7 +20,7 @@ public with sharing class StoryUiConfigPicklistUtil {
       SELECT DeveloperName, Label
       FROM StoryUiConfig__mdt
       WHERE ComponentType__c = :componentType
-      WITH SYSTEM_MODE
+      WITH USER_MODE
       ORDER BY DeveloperName
     ]) {
       String label = String.isBlank(recordItem.Label)
@@ -21,6 +31,11 @@ public with sharing class StoryUiConfigPicklistUtil {
     return rows;
   }
 
+  /**
+   * @description Build the default picklist value for a given component type.
+   * @param componentType The component type discriminator (e.g., 'DataTable', 'TreeGrid')
+   * @return VisualEditor.DataRow The default row or null if none exists
+   */
   public static VisualEditor.DataRow buildDefault(String componentType) {
     if (String.isBlank(componentType)) {
       return null;
@@ -29,7 +44,7 @@ public with sharing class StoryUiConfigPicklistUtil {
       SELECT DeveloperName, Label
       FROM StoryUiConfig__mdt
       WHERE ComponentType__c = :componentType
-      WITH SYSTEM_MODE
+      WITH USER_MODE
       ORDER BY DeveloperName
       LIMIT 1
     ];

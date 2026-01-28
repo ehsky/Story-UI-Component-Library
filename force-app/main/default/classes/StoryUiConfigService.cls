@@ -1,3 +1,13 @@
+/**
+ * @description Service layer for Story UI Config metadata (StoryUiConfig__mdt).
+ * Provides LDS-friendly, cacheable reads for configs and a write orchestration
+ * that deploys Custom Metadata updates using the Metadata API.
+ * - Runs with sharing and uses USER MODE for SOQL where applicable
+ * - Returns early on invalid input
+ * - Includes DTOs for UI interop
+ * - Avoids non-restrictive queries by adding WHERE/LIMIT as needed
+ * @author Story UI
+ */
 public with sharing class StoryUiConfigService {
   public class StoryUiConfigDTO {
     @AuraEnabled
@@ -21,6 +31,12 @@ public with sharing class StoryUiConfigService {
     public Id jobId;
   }
 
+  /**
+   * @description Fetch configs for a given component type. If componentType is blank,
+   * returns a limited ordered set to avoid non-restrictive queries.
+   * @param componentType the component type discriminator or blank
+   * @return List of StoryUiConfigDTO
+   */
   @AuraEnabled(cacheable=true)
   public static List<StoryUiConfigDTO> getConfigs(String componentType) {
     String resolvedType = String.isBlank(componentType) ? null : componentType;
@@ -49,6 +65,11 @@ public with sharing class StoryUiConfigService {
     return results;
   }
 
+  /**
+   * @description Fetch a single config by developerName.
+   * @param developerName the metadata DeveloperName
+   * @return StoryUiConfigDTO or null
+   */
   @AuraEnabled(cacheable=true)
   public static StoryUiConfigDTO getConfig(String developerName) {
     if (String.isBlank(developerName)) {
@@ -67,6 +88,15 @@ public with sharing class StoryUiConfigService {
     return toDto(records[0]);
   }
 
+  /**
+   * @description Deploy or update a StoryUiConfig__mdt record via Metadata API.
+   * Uses return-early validation and skips deployment when running in tests.
+   * @param developerName metadata DeveloperName (letters/numbers/underscore, must start with letter)
+   * @param label optional label (falls back to developerName)
+   * @param componentType required component type
+   * @param configJson config JSON string
+   * @return StoryUiConfigResult containing success, message, and optional jobId
+   */
   @AuraEnabled
   public static StoryUiConfigResult saveConfig(
     String developerName,

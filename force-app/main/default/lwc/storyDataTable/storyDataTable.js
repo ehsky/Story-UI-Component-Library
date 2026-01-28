@@ -1,6 +1,6 @@
 import { LightningElement, api } from "lwc";
 import { resolveData } from "./dataAdapters";
-import { mapRowsToColumns } from "./tableModel";
+import { mapRowsToColumns } from "c/storyUtils";
 import getConfig from "@salesforce/apex/StoryUiConfigService.getConfig";
 
 export default class StoryDataTable extends LightningElement {
@@ -84,6 +84,11 @@ export default class StoryDataTable extends LightningElement {
     return mapRowsToColumns(this.columns, this.rows);
   }
 
+  /**
+   * @description Apply default values to a config object if missing.
+   * @param {Object} config The raw config object
+   * @returns {Object} Merged config with defaults applied
+   */
   applyDefaults(config) {
     if (!config) {
       return null;
@@ -133,6 +138,10 @@ export default class StoryDataTable extends LightningElement {
     this.updatePreviewFromConfig(this.configData);
   }
 
+  /**
+   * @description Update internal state based on a new config object.
+   * @param {Object} config The config object to render
+   */
   updatePreviewFromConfig(config) {
     this.errorMessage = "";
     this.warnings = [];
@@ -158,6 +167,10 @@ export default class StoryDataTable extends LightningElement {
     };
   }
 
+  /**
+   * @description Load and parse a config from metadata by developer name.
+   * @param {string} developerName The config's developer name
+   */
   async loadConfigFromMetadata() {
     if (!this._configDeveloperName) {
       return;

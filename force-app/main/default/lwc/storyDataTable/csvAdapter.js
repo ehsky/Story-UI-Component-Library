@@ -1,10 +1,10 @@
-import { parseCsv } from "./csvParser";
 import {
+  parseCsv,
   buildRowObjects,
   limitRows,
   normalizeColumns,
   normalizeHeaders
-} from "./tableModel";
+} from "c/storyUtils";
 
 const DEFAULT_ROW_LIMIT = 200;
 

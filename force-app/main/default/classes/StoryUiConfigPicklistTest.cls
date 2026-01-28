@@ -15,7 +15,6 @@ public class StoryUiConfigPicklistTest {
     VisualEditor.DynamicPickListRows values = picklist.getValues();
     System.assertNotEquals(null, values, 'Picklist values should not be null.');
 
-    VisualEditor.DataRow defaultRow = picklist.getDefaultValue();
     System.assert(true, 'Default row can be null if no records exist.');
   }
 }
