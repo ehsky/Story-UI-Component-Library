@@ -1,18 +1,96 @@
-# Salesforce DX Project: Next Steps
+# Story UI Component Library
 
-Now that you’ve created a Salesforce DX project, what’s next? Here are some documentation resources to get you started.
+Turn ideas into Salesforce Proof of Concepts that feel real.
 
-## How Do You Plan to Deploy Your Changes?
+Story UI is a lightweight library of Lightning Web Components designed to help you demo realistic tables and hierarchies fast, with minimal setup and no production baggage. It is built for moments where you need to _show_ an idea, not fully build it.
 
-Do you want to deploy a set of changes, or create a self-contained application? Choose a [development model](https://developer.salesforce.com/tools/vscode/en/user-guide/development-models).
+This repository intentionally optimizes for speed, clarity, and approachability over completeness or robustness.
 
-## Configure Your Salesforce DX Project
+---
 
-The `sfdx-project.json` file contains useful configuration information for your project. See [Salesforce DX Project Configuration](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_ws_config.htm) in the _Salesforce DX Developer Guide_ for details about this file.
+## Why this repository exists
 
-## Read All About It
+In discovery sessions, workshops, and pre-sales, teams often need to answer questions like:
 
-- [Salesforce Extensions Documentation](https://developer.salesforce.com/tools/vscode/)
-- [Salesforce CLI Setup Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_intro.htm)
-- [Salesforce DX Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_intro.htm)
-- [Salesforce CLI Command Reference](https://developer.salesforce.com/docs/atlas.en-us.sfdx_cli_reference.meta/sfdx_cli_reference/cli_reference.htm)
+What would this look like for users?  
+How does the data shape behave?  
+Can we explore hierarchy, grouping, or volume without committing to a full model?
+
+Story UI exists to make those conversations concrete early, using Salesforce-native UI components and simple, disposable data. It allows teams to move quickly from abstract ideas to something people can react to on screen.
+
+This is not a shortcut to production. It is a shortcut to understanding.
+
+---
+
+## Who this is for
+
+Story UI is intended for Salesforce developers, architects, consultants, and internal product or innovation teams who regularly work with early-stage ideas.
+
+Typical users are comfortable with Lightning App Builder and basic LWC concepts, but do not want to spend time creating objects, writing Apex, or wiring up real integrations just to validate an idea.
+
+The components are expected to be used in demo orgs, sandboxes, and short-lived Proof of Concept environments.
+
+---
+
+## What this is not
+
+Story UI is deliberately not positioned as a production framework.
+
+It is not a UI builder platform, not a replacement for SLDS or Figma, and not a foundation for long-term applications. It does not aim to solve security, governance, or persistence. Those concerns belong in real implementations, not in early PoC tooling.
+
+If you are building something that will go live, this library is likely the wrong tool.
+
+---
+
+## What you can do with it
+
+Story UI lets you create realistic page views quickly.
+
+You can demo flat list views and hierarchical data structures without creating custom objects or loading data. You can paste CSV data directly during a workshop, tweak it live, and immediately see how changes affect the UI. Because the components are built on Lightning base components, the result feels native and familiar to Salesforce users.
+
+The goal is to support exploration and discussion, not to lock you into design decisions too early.
+
+---
+
+## Current components
+
+The library currently includes two components.
+
+Story Data Table renders flat, list-style data using `lightning-datatable`. It is well suited for realistic list views, summaries, and simple datasets.
+
+Story Tree Grid renders hierarchical, parent-child data using `lightning-tree-grid`. It is useful for visualizing structures such as organizations, grouped products, or nested relationships.
+
+Both components follow the same configuration patterns and design principles.
+
+---
+
+## How configuration works
+
+Each Story component supports two modes.
+
+Admin mode is used by the builder. This is where configuration happens, data is pasted, and the component is adjusted. User mode is read-only and represents what you show to stakeholders during a demo.
+
+All configuration is passed through a single `config` input. The library intentionally avoids exposing many individual public properties. This keeps setup predictable and reduces cognitive load when switching between components.
+
+---
+
+## Data input: CSV only (for now)
+
+At this stage, Story UI supports **CSV data only**.
+
+CSV is intentionally the single supported data source because it provides the fastest path from idea to screen. Inline CSV requires no org setup, no metadata, and no backend logic. It works well in workshops, is easy to explain, and encourages experimentation.
+
+A typical configuration looks like this:
+
+```json
+{
+  "source": {
+    "type": "csv",
+    "csv": {
+      "data": "id,name,status\n1,Acme,Active\n2,Globex,Inactive",
+      "hasHeader": true,
+      "delimiter": ","
+    }
+  }
+}
+```
