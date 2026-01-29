@@ -1,0 +1,62 @@
+.story-card {
+  display: block;
+}
+
+.record-field {
+  padding: var(--slds-p-around_small, 0.75rem);
+}
+
+.field-label {
+  display: block;
+  font-weight: 600;
+  font-size: var(--slds-font-size-text-label, 0.75rem);
+  color: var(--slds-c-text-color-weak, #565d66);
+  text-transform: uppercase;
+  letter-spacing: 0.0625rem;
+  margin-bottom: var(--slds-p-bottom_x-small, 0.25rem);
+}
+
+.field-value {
+  display: block;
+  font-size: var(--slds-font-size-text-body-regular, 0.875rem);
+  color: var(--slds-c-text-color, #000);
+  margin-bottom: var(--slds-p-bottom_x-small, 0.25rem);
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.field-helptext {
+  display: block;
+  font-size: var(--slds-font-size-text-caption, 0.75rem);
+  color: var(--slds-c-text-color-weak, #565d66);
+  font-style: italic;
+  margin-top: var(--slds-p-top_x-small, 0.25rem);
+}
+
+.spacer-row {
+  min-height: 1rem;
+}
+
+.spacer {
+  height: 1rem;
+}
+
+.record-item {
+  border-right: 1px solid var(--slds-c-divider-color-border, #e5e7eb);
+}
+
+.record-item:nth-child(odd) .record-field:not(.spacer-row .spacer) {
+  background-color: var(--slds-c-surface-fill-color-secondary, transparent);
+}
+
+:host(.dark-mode) .field-label {
+  color: #999;
+}
+
+:host(.dark-mode) .field-value {
+  color: #fff;
+}
+
+:host(.dark-mode) .field-helptext {
+  color: #999;
+}

@@ -1,0 +1,176 @@
+<template>
+  <div class="slds-var-m-bottom_small">
+    <lightning-card
+      title="Admin Configuration"
+      icon-name="standard:bundle_config"
+    >
+      <lightning-layout multiple-rows>
+        <template if:true={showErrorMessage}>
+          <lightning-layout-item padding="around-small" size="12">
+            <div>{errorMessage}</div>
+          </lightning-layout-item>
+        </template>
+
+        <template if:true={showStatusMessage}>
+          <lightning-layout-item padding="around-small" size="12">
+            <div>{statusMessage}</div>
+          </lightning-layout-item>
+        </template>
+
+        <lightning-layout-item padding="around-small" size="12">
+          <lightning-layout vertical-align="end">
+            <lightning-layout-item flexibility="grow">
+              <lightning-combobox
+                label="Saved configs"
+                value={selectedConfigName}
+                options={configOptions}
+                onchange={handleConfigSelect}
+                disabled={isBusy}
+              >
+              </lightning-combobox>
+            </lightning-layout-item>
+            <lightning-layout-item
+              flexibility="shrink"
+              padding="horizontal-small"
+            >
+              <lightning-button-icon
+                icon-name="utility:close"
+                alternative-text="Clear selection"
+                title="Clear selection"
+                onclick={handleClearSelection}
+                disabled={isBusy}
+              >
+              </lightning-button-icon>
+            </lightning-layout-item>
+          </lightning-layout>
+        </lightning-layout-item>
+
+        <template if:false={hasConfigLoaded}>
+          <lightning-layout-item padding="around-small" size="12">
+            <div>
+              No config loaded. Select a saved config or create a new one.
+            </div>
+          </lightning-layout-item>
+        </template>
+
+        <lightning-layout-item size="12">
+          <lightning-layout>
+            <lightning-layout-item size="6" padding="horizontal-small">
+              <lightning-input
+                label="Config Developer Name"
+                value={configDeveloperName}
+                onchange={handleDeveloperNameChange}
+                disabled={isBusy}
+              >
+              </lightning-input>
+            </lightning-layout-item>
+            <lightning-layout-item size="6" padding="horizontal-small">
+              <lightning-input
+                label="Config Label"
+                value={configLabel}
+                onchange={handleLabelChange}
+                disabled={isBusy}
+              >
+              </lightning-input>
+            </lightning-layout-item>
+          </lightning-layout>
+        </lightning-layout-item>
+
+        <lightning-layout-item size="12">
+          <lightning-layout>
+            <lightning-layout-item size="6" padding="horizontal-small">
+              <lightning-input
+                label="Card Title"
+                value={cardTitleValue}
+                onchange={handleCardTitleChange}
+                disabled={disableConfigInputs}
+              >
+              </lightning-input>
+            </lightning-layout-item>
+            <lightning-layout-item size="6" padding="horizontal-small">
+              <lightning-combobox
+                label="Layout"
+                value={layoutValue}
+                options={layoutOptions}
+                onchange={handleLayoutChange}
+                disabled={disableConfigInputs}
+              >
+              </lightning-combobox>
+            </lightning-layout-item>
+          </lightning-layout>
+        </lightning-layout-item>
+
+        <lightning-layout-item padding="around-small" size="12">
+          <lightning-combobox
+            label="Data source"
+            value={selectedDataSource}
+            options={dataSourceOptions}
+            onchange={handleDataSourceChange}
+            disabled={disableConfigInputs}
+          >
+          </lightning-combobox>
+        </lightning-layout-item>
+
+        <lightning-layout-item size="12">
+          <lightning-layout vertical-align="center">
+            <lightning-layout-item size="6" padding="horizontal-small">
+              <lightning-input
+                label="Delimiter"
+                value={delimiterValue}
+                onchange={handleDelimiterChange}
+                disabled={disableConfigInputs}
+              >
+              </lightning-input>
+            </lightning-layout-item>
+            <lightning-layout-item size="6" padding="horizontal-small">
+              <lightning-input
+                type="checkbox"
+                label="CSV has header row"
+                checked={hasHeaderValue}
+                onchange={handleHasHeaderChange}
+                disabled={disableConfigInputs}
+              >
+              </lightning-input>
+            </lightning-layout-item>
+          </lightning-layout>
+        </lightning-layout-item>
+
+        <lightning-layout-item padding="around-small" size="12">
+          <lightning-textarea
+            label="CSV data (with label, value, and optional helptext columns)"
+            value={csvValue}
+            onchange={handleCsvChange}
+            disabled={disableConfigInputs}
+            rows="10"
+          >
+          </lightning-textarea>
+        </lightning-layout-item>
+
+        <lightning-layout-item padding="around-small" size="12">
+          <lightning-button-group>
+            <lightning-button
+              label="Create new config"
+              onclick={handleCreateConfig}
+              disabled={disableCreateNewConfig}
+              title="Config Developer Name must be unique before creating a new config."
+            >
+            </lightning-button>
+            <lightning-button
+              variant="brand"
+              label="Save configuration"
+              onclick={handleSaveConfig}
+              disabled={disableSaveConfig}
+            >
+            </lightning-button>
+          </lightning-button-group>
+        </lightning-layout-item>
+
+        <template if:true={showSavedMessage}>
+          <lightning-layout-item padding="around-small" size="12">
+            <div>Config saved to StoryUiConfig__mdt.</div>
+          </lightning-layout-item>
+        </template>
+      </lightning-layout>
+    </lightning-card>
+  </div>
+</template>

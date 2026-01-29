@@ -1,6 +1,7 @@
 import { LightningElement, api } from "lwc";
 import dataTableConfig from "./dataTableConfig.html";
 import treeGridConfig from "./treeGridConfig.html";
+import cardConfig from "./cardConfig.html";
 import getConfigs from "@salesforce/apex/StoryUiConfigService.getConfigs";
 import getConfig from "@salesforce/apex/StoryUiConfigService.getConfig";
 import saveConfig from "@salesforce/apex/StoryUiConfigService.saveConfig";
@@ -8,12 +9,14 @@ import { normalizeError } from "c/storyUtils";
 
 const TEMPLATE_BY_COMPONENT = {
   dataTable: dataTableConfig,
-  treeGrid: treeGridConfig
+  treeGrid: treeGridConfig,
+  card: cardConfig
 };
 
 const COMPONENT_TYPE_MAP = {
   dataTable: "DataTable",
-  treeGrid: "TreeGrid"
+  treeGrid: "TreeGrid",
+  card: "Card"
 };
 
 function cloneConfig(value) {
@@ -131,6 +134,23 @@ export default class StoryAdminConfig extends LightningElement {
     return value !== false;
   }
 
+  get layoutOptions() {
+    return [
+      { label: "1 Column", value: "1" },
+      { label: "2 Columns", value: "2" }
+    ];
+  }
+
+  get layoutValue() {
+    return String(
+      (this.config && this.config.layout) || "1"
+    );
+  }
+
+  get cardTitleValue() {
+    return (this.config && this.config.title) || "";
+  }
+
   get showSavedMessage() {
     return this.hasSaved;
   }
@@ -179,6 +199,12 @@ export default class StoryAdminConfig extends LightningElement {
             options: {
               showExpandCollapse: true
             }
+          }
+        : {}),
+      ...(this.normalizedComponentType === "Card"
+        ? {
+            layout: 1,
+            title: ""
           }
         : {})
     });
@@ -248,6 +274,22 @@ export default class StoryAdminConfig extends LightningElement {
         ...((this.config && this.config.options) || {}),
         showExpandCollapse
       }
+    });
+  }
+
+  handleCardTitleChange(event) {
+    const title = event.target.value;
+    this.updateConfig({
+      ...(this.config || {}),
+      title
+    });
+  }
+
+  handleLayoutChange(event) {
+    const layout = parseInt(event.detail.value, 10);
+    this.updateConfig({
+      ...(this.config || {}),
+      layout
     });
   }
 
