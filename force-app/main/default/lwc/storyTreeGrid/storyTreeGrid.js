@@ -143,7 +143,7 @@ export default class StoryTreeGrid extends LightningElement {
     this.updatePreviewFromConfig(this.configData);
   }
 
-  updatePreviewFromConfig(config) {
+  async updatePreviewFromConfig(config) {
     this.errorMessage = "";
     this.warnings = [];
     this.columns = [];
@@ -153,16 +153,20 @@ export default class StoryTreeGrid extends LightningElement {
     this.expandedRows = [];
     this.parsedConfig = config;
 
-    const result = resolveTreeData(config);
+    try {
+      const result = await resolveTreeData(config);
 
-    if (result.errors && result.errors.length > 0) {
-      this.errorMessage = result.errors.join(" ");
+      if (result.errors && result.errors.length > 0) {
+        this.errorMessage = result.errors.join(" ");
+      }
+
+      this.warnings = result.warnings || [];
+      this.columns = result.columns || [];
+      this.treeNodes = result.treeNodes || [];
+      this.updateGridData();
+    } catch (error) {
+      this.errorMessage = normalizeError(error);
     }
-
-    this.warnings = result.warnings || [];
-    this.columns = result.columns || [];
-    this.treeNodes = result.treeNodes || [];
-    this.updateGridData();
   }
 
   updateGridData() {

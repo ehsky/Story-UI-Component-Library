@@ -85,13 +85,44 @@ export default class StoryAdminConfig extends LightningElement {
   }
 
   get dataSourceOptions() {
-    return [{ label: "CSV", value: "csv" }];
+    return [
+      { label: "CSV", value: "csv" },
+      { label: "Models API (AI Generation)", value: "modelApi" }
+    ];
   }
 
   get selectedDataSource() {
     return (
       (this.config && this.config.source && this.config.source.type) || "csv"
     );
+  }
+
+  get modelApiPrompt() {
+    return (
+      (this.config &&
+        this.config.source &&
+        this.config.source.modelApi &&
+        this.config.source.modelApi.prompt) ||
+      ""
+    );
+  }
+
+  get modelApiRowCount() {
+    return (
+      (this.config &&
+        this.config.source &&
+        this.config.source.modelApi &&
+        this.config.source.modelApi.rowCount) ||
+      200
+    );
+  }
+
+  get showCsvInputs() {
+    return this.selectedDataSource === "csv";
+  }
+
+  get showModelApiInputs() {
+    return this.selectedDataSource === "modelApi";
   }
 
   get csvValue() {
@@ -235,6 +266,36 @@ export default class StoryAdminConfig extends LightningElement {
           ...((this.config && this.config.source && this.config.source.csv) ||
             {}),
           delimiter
+        }
+      }
+    });
+  }
+
+  handleModelApiPromptChange(event) {
+    const prompt = event.target.value;
+    this.updateConfig({
+      ...(this.config || {}),
+      source: {
+        ...((this.config && this.config.source) || {}),
+        modelApi: {
+          ...((this.config && this.config.source && this.config.source.modelApi) ||
+            {}),
+          prompt
+        }
+      }
+    });
+  }
+
+  handleModelApiRowCountChange(event) {
+    const rowCount = parseInt(event.target.value, 10) || 200;
+    this.updateConfig({
+      ...(this.config || {}),
+      source: {
+        ...((this.config && this.config.source) || {}),
+        modelApi: {
+          ...((this.config && this.config.source && this.config.source.modelApi) ||
+            {}),
+          rowCount
         }
       }
     });

@@ -142,7 +142,7 @@ export default class StoryDataTable extends LightningElement {
    * @description Update internal state based on a new config object.
    * @param {Object} config The config object to render
    */
-  updatePreviewFromConfig(config) {
+  async updatePreviewFromConfig(config) {
     this.errorMessage = "";
     this.warnings = [];
     this.columns = [];
@@ -150,21 +150,25 @@ export default class StoryDataTable extends LightningElement {
     this.debugSummary = null;
     this.parsedConfig = config;
 
-    const result = resolveData(config);
+    try {
+      const result = await resolveData(config);
 
-    if (result.errors && result.errors.length > 0) {
-      this.errorMessage = result.errors.join(" ");
+      if (result.errors && result.errors.length > 0) {
+        this.errorMessage = result.errors.join(" ");
+      }
+
+      this.warnings = result.warnings || [];
+      this.columns = result.columns || [];
+      this.rows = result.rows || [];
+
+      this.debugSummary = {
+        columns: this.columns.length,
+        rows: this.rows.length,
+        dataSource: (config.source && config.source.type) || "csv"
+      };
+    } catch (error) {
+      this.errorMessage = normalizeError(error);
     }
-
-    this.warnings = result.warnings || [];
-    this.columns = result.columns || [];
-    this.rows = result.rows || [];
-
-    this.debugSummary = {
-      columns: this.columns.length,
-      rows: this.rows.length,
-      dataSource: (config.source && config.source.type) || "csv"
-    };
   }
 
   /**

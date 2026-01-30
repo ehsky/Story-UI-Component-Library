@@ -14,3 +14,4 @@ export {
   mapRowsToColumns,
   limitRows
 } from "./tableModel";
+export { checkModelsApiCapability, generateMockDataFromPrompt } from "./modelApiUtils";

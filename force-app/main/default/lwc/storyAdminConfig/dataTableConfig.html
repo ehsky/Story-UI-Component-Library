@@ -87,39 +87,74 @@
           </lightning-combobox>
         </lightning-layout-item>
 
-        <lightning-layout-item size="12">
-          <lightning-layout vertical-align="center">
-            <lightning-layout-item size="6" padding="horizontal-small">
-              <lightning-input
-                label="Delimiter"
-                value={delimiterValue}
-                onchange={handleDelimiterChange}
-                disabled={disableConfigInputs}
-              >
-              </lightning-input>
-            </lightning-layout-item>
-            <lightning-layout-item size="6" padding="horizontal-small">
-              <lightning-input
-                type="checkbox"
-                label="CSV has header row"
-                checked={hasHeaderValue}
-                onchange={handleHasHeaderChange}
-                disabled={disableConfigInputs}
-              >
-              </lightning-input>
-            </lightning-layout-item>
-          </lightning-layout>
-        </lightning-layout-item>
+        <template if:true={showCsvInputs}>
+          <lightning-layout-item size="12">
+            <lightning-layout vertical-align="center">
+              <lightning-layout-item size="6" padding="horizontal-small">
+                <lightning-input
+                  label="Delimiter"
+                  value={delimiterValue}
+                  onchange={handleDelimiterChange}
+                  disabled={disableConfigInputs}
+                >
+                </lightning-input>
+              </lightning-layout-item>
+              <lightning-layout-item size="6" padding="horizontal-small">
+                <lightning-input
+                  type="checkbox"
+                  label="CSV has header row"
+                  checked={hasHeaderValue}
+                  onchange={handleHasHeaderChange}
+                  disabled={disableConfigInputs}
+                >
+                </lightning-input>
+              </lightning-layout-item>
+            </lightning-layout>
+          </lightning-layout-item>
 
-        <lightning-layout-item padding="around-small" size="12">
-          <lightning-textarea
-            label="CSV data"
-            value={csvValue}
-            onchange={handleCsvChange}
-            disabled={disableConfigInputs}
-          >
-          </lightning-textarea>
-        </lightning-layout-item>
+          <lightning-layout-item padding="around-small" size="12">
+            <lightning-textarea
+              label="CSV data"
+              value={csvValue}
+              onchange={handleCsvChange}
+              disabled={disableConfigInputs}
+            >
+            </lightning-textarea>
+          </lightning-layout-item>
+        </template>
+
+        <template if:true={showModelApiInputs}>
+          <lightning-layout-item padding="around-small" size="12">
+            <lightning-textarea
+              label="Data generation prompt"
+              value={modelApiPrompt}
+              onchange={handleModelApiPromptChange}
+              disabled={disableConfigInputs}
+              help-text="Describe the mock data you want generated. Example: 'Generate realistic customer records with names, email addresses, and account creation dates.'"
+            >
+            </lightning-textarea>
+          </lightning-layout-item>
+
+          <lightning-layout-item padding="around-small" size="12">
+            <lightning-input
+              type="number"
+              label="Number of rows to generate"
+              value={modelApiRowCount}
+              min="1"
+              max="10000"
+              onchange={handleModelApiRowCountChange}
+              disabled={disableConfigInputs}
+              help-text="Number of data rows to generate (max 10,000)"
+            >
+            </lightning-input>
+          </lightning-layout-item>
+
+          <lightning-layout-item padding="around-small" size="12">
+            <div class="slds-text-body_small slds-text-color_weak">
+              <strong>Note:</strong> Models API requires Einstein Generative AI and Data 360 to be enabled in your org. If unavailable, data loading will fail with a clear error message.
+            </div>
+          </lightning-layout-item>
+        </template>
 
         <lightning-layout-item padding="around-small" size="12">
           <lightning-button-group>
