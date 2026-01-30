@@ -74,13 +74,15 @@ All configuration is passed through a single `config` input. The library intenti
 
 ---
 
-## Data input: CSV only (for now)
+## Data input: CSV and Models API
 
-At this stage, Story UI supports **CSV data only**.
+Story UI supports two pluggable data providers: **CSV** (default) and **Models API** (optional).
 
-CSV is intentionally the single supported data source because it provides the fastest path from idea to screen. Inline CSV requires no org setup, no metadata, and no backend logic. It works well in workshops, is easy to explain, and encourages experimentation.
+### CSV (default)
 
-A typical configuration looks like this:
+CSV is the primary data source because it provides the fastest path from idea to screen. Inline CSV requires no org setup, no metadata, and no backend logic. It works well in workshops, is easy to explain, and encourages experimentation.
+
+A typical CSV configuration looks like this:
 
 ```json
 {
@@ -94,3 +96,37 @@ A typical configuration looks like this:
   }
 }
 ```
+
+### Models API (optional)
+
+For orgs with **Einstein Generative AI and Data 360** enabled, Story UI supports AI-generated mock data via Salesforce's Models API. This allows you to generate realistic data without manually crafting CSV.
+
+A typical Models API configuration looks like this:
+
+```json
+{
+  "source": {
+    "type": "modelApi",
+    "modelApi": {
+      "prompt": "Generate realistic customer records with names, email addresses, and account statuses.",
+      "rowCount": 100
+    }
+  }
+}
+```
+
+#### How Models API works
+
+1. You provide a prompt describing the data you want
+2. Story UI calls Salesforce's Models API to generate CSV from your prompt
+3. The generated CSV is parsed and displayed in the component
+4. If Models API is unavailable, you get a clear error message with fallback guidance
+
+#### Graceful degradation
+
+If your org doesn't have Models API enabled, the feature gracefully degrades:
+- CSV data sources continue to work normally
+- Models API option appears in the admin UI but shows a clear error when used
+- No deployment errors or missing dependencies
+
+This means you can safely deploy Story UI to any org, and team members can use CSV while others take advantage of Models API where available.
